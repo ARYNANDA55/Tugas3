@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Solutions - Solusi Teknologi Terdepan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --dark-color: #1e293b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .cta-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-icon-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .feature-icon-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .feature-icon-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .about-section {
+            background-color: #f8fafc;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stats-box {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        
+        .stats-label {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+        
+        .contact-info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 3rem;
+            height: 100%;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-rocket"></i> TechNova Solutions
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary" href="#contact">Mulai Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-8 hero-content text-center">
+                    <h1 class="hero-title">Transformasi Digital untuk Masa Depan Bisnis Anda</h1>
+                    <p class="hero-subtitle">
+                        Kami membantu perusahaan mencapai potensi penuh mereka melalui solusi teknologi inovatif, 
+                        pengembangan perangkat lunak berkualitas tinggi, dan konsultasi IT yang komprehensif
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="#contact" class="btn btn-light btn-lg cta-button">
+                            <i class="fas fa-paper-plane me-2"></i> Konsultasi Gratis
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg cta-button">
+                            <i class="fas fa-info-circle me-2"></i> Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-success btn-lg cta-button" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-sign-in-alt me-2"></i> Login Member
+                        </button>
+                        <button class="btn btn-warning btn-lg cta-button ms-2" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="fas fa-user-plus me-2"></i> Daftar Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="loginModalLabel">
+                        <i class="fas fa-sign-in-alt text-primary me-2"></i>Login ke Akun Anda
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Ingat saya
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none small">Lupa Password?</a>
+                        </div>
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="mb-2 small text-muted">Atau login dengan</p>
+                            <button type="button" class="btn btn-outline-danger me-2">
+                                <i class="fab fa-google me-2"></i>Google
+                            </button>
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fab fa-facebook-f me-2"></i>Facebook
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <p class="mb-0 small">
+                        Belum punya akun? 
+                        <a href="#" class="text-decoration-none fw-bold" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            Daftar Sekarang
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="registerModalLabel">
+                        <i class="fas fa-user-plus text-warning me-2"></i>Buat Akun Baru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="regName" placeholder="Nama lengkap Anda" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label">Nomor Telepon</label>
+                            <input type="tel" class="form-control" id="regPhone" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regCompany" class="form-label">Nama Perusahaan (Opsional)</label>
+                            <input type="text" class="form-control" id="regCompany" placeholder="Nama perusahaan">
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" placeholder="Minimal 8 karakter" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">Konfirmasi Password</label>
+                            <input type="password" class="form-control" id="regConfirmPassword" placeholder="Ketik ulang password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label small" for="agreeTerms">
+                                Saya setuju dengan <a href="#" class="text-decoration-none">Syarat & Ketentuan</a> dan <a href="#" class="text-decoration-none">Kebijakan Privasi</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 mb-3">
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+                        </button>
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="mb-2 small text-muted">Atau daftar dengan</p>
+                            <button type="button" class="btn btn-outline-danger me-2">
+                                <i class="fab fa-google me-2"></i>Google
+                            </button>
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fab fa-facebook-f me-2"></i>Facebook
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <p class="mb-0 small">
+                        Sudah punya akun? 
+                        <a href="#" class="text-decoration-none fw-bold" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            Login di sini
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 my-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Layanan Unggulan Kami</h2>
+                <p class="section-subtitle">Solusi teknologi terpadu untuk mengakselerasi pertumbuhan bisnis Anda</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card feature-card">
+                        <div class="card-body p-4">
+                            <div class="feature-icon feature-icon-1">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3 text-center">Pengembangan Aplikasi Custom</h3>
+                            <p class="text-muted text-center mb-4">
+                                Kami menyediakan layanan pengembangan aplikasi yang disesuaikan dengan kebutuhan spesifik bisnis Anda. 
+                                Tim developer berpengalaman kami menguasai berbagai teknologi terkini seperti React, Vue.js, Node.js, 
+                                Python, dan teknologi mobile native (iOS & Android) maupun cross-platform (Flutter, React Native).
+                            </p>
+                            <p class="text-muted text-center mb-4">
+                                Setiap proyek dikerjakan dengan metodologi Agile yang memastikan transparansi, fleksibilitas, 
+                                dan hasil yang sesuai ekspektasi. Kami tidak hanya mengembangkan aplikasi, tetapi juga memberikan 
+                                konsultasi arsitektur sistem, optimasi performa, dan strategi skalabilitas jangka panjang.
+                            </p>
+                            <p class="text-muted text-center">
+                                Dari aplikasi web enterprise hingga mobile app yang kompleks, kami siap mewujudkan visi digital 
+                                Anda dengan kualitas kode yang tinggi, dokumentasi lengkap, dan dukungan maintenance berkelanjutan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card feature-card">
+                        <div class="card-body p-4">
+                            <div class="feature-icon feature-icon-2">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3 text-center">Cloud Infrastructure & DevOps</h3>
+                            <p class="text-muted text-center mb-4">
+                                Migrasi ke cloud dan implementasi infrastruktur modern bukan lagi pilihan, melainkan kebutuhan. 
+                                Kami membantu perusahaan bertransformasi dengan solusi cloud computing yang aman, efisien, dan 
+                                cost-effective menggunakan platform terpercaya seperti AWS, Google Cloud Platform, dan Microsoft Azure.
+                            </p>
+                            <p class="text-muted text-center mb-4">
+                                Layanan kami mencakup cloud architecture design, containerization dengan Docker dan Kubernetes, 
+                                implementasi CI/CD pipeline untuk automation deployment, monitoring dan logging menggunakan tools 
+                                seperti Prometheus, Grafana, dan ELK Stack, serta disaster recovery planning dan backup strategy.
+                            </p>
+                            <p class="text-muted text-center">
+                                Dengan pengalaman menangani berbagai skala deployment dari startup hingga enterprise, kami memastikan 
+                                infrastruktur Anda reliable, scalable, dan dapat beradaptasi dengan pertumbuhan bisnis yang dinamis. 
+                                Tim DevOps kami juga menyediakan training untuk meningkatkan capability tim internal Anda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card feature-card">
+                        <div class="card-body p-4">
+                            <div class="feature-icon feature-icon-3">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3 text-center">Cybersecurity & Data Protection</h3>
+                            <p class="text-muted text-center mb-4">
+                                Di era digital, keamanan data adalah prioritas utama. Kami menyediakan solusi cybersecurity 
+                                komprehensif untuk melindungi aset digital perusahaan Anda dari ancaman cyber yang semakin 
+                                sophisticated. Layanan kami meliputi vulnerability assessment, penetration testing, security 
+                                audit, dan implementation of security best practices.
+                            </p>
+                            <p class="text-muted text-center mb-4">
+                                Tim security expert kami bersertifikasi internasional (CISSP, CEH, OSCP) dan memiliki pengalaman 
+                                menangani incident response di berbagai industri. Kami implementasikan multi-layer security 
+                                termasuk firewall configuration, intrusion detection system (IDS), data encryption, secure access 
+                                management, dan compliance monitoring sesuai standar ISO 27001, GDPR, dan regulasi lokal.
+                            </p>
+                            <p class="text-muted text-center">
+                                Selain technical implementation, kami juga menyediakan security awareness training untuk karyawan 
+                                karena human factor adalah salah satu celah keamanan terbesar. Dengan pendekatan proactive dan 
+                                continuous monitoring, kami memastikan sistem Anda terlindungi 24/7 dari berbagai ancaman cyber.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5 my-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" 
+                         alt="Team TechNova" class="img-fluid about-image">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="section-title">Tentang TechNova Solutions</h2>
+                    <p class="text-muted mb-4">
+                        TechNova Solutions didirikan pada tahun 2015 dengan visi menjadi mitra teknologi terpercaya 
+                        bagi perusahaan yang ingin bertransformasi di era digital. Berawal dari tim kecil beranggotakan 
+                        5 orang engineer passionate, kini kami telah berkembang menjadi perusahaan teknologi dengan 
+                        lebih dari 150+ profesional berpengalaman.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Kami percaya bahwa teknologi harus menjadi enabler, bukan hambatan. Oleh karena itu, kami 
+                        mengadopsi pendekatan customer-centric dalam setiap project, memastikan solusi yang kami 
+                        berikan tidak hanya secara teknis excellent, tetapi juga aligned dengan business objectives 
+                        dan memberikan ROI yang terukur.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Hingga saat ini, kami telah dipercaya oleh 500+ klien dari berbagai industri termasuk 
+                        finance, healthcare, e-commerce, manufacturing, dan government sector. Setiap project 
+                        adalah learning experience bagi kami untuk terus berinovasi dan meningkatkan service quality.
+                    </p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <div class="stats-box">
+                                <div class="stats-number">500+</div>
+                                <div class="stats-label">Klien Puas</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stats-box">
+                                <div class="stats-number">1000+</div>
+                                <div class="stats-label">Project Selesai</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stats-box">
+                                <div class="stats-number">150+</div>
+                                <div class="stats-label">Tim Expert</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 my-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-subtitle">Siap memulai proyek Anda? Mari diskusikan kebutuhan bisnis Anda</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">Nama Depan</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Nama Belakang</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Nomor Telepon</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="company" class="form-label">Nama Perusahaan</label>
+                                    <input type="text" class="form-control" id="company">
+                                </div>
+                                <div class="col-12">
+                                    <label for="service" class="form-label">Layanan yang Diminati</label>
+                                    <select class="form-select" id="service" required>
+                                        <option value="">Pilih Layanan</option>
+                                        <option value="app-dev">Pengembangan Aplikasi</option>
+                                        <option value="cloud">Cloud Infrastructure</option>
+                                        <option value="security">Cybersecurity</option>
+                                        <option value="consultation">Konsultasi IT</option>
+                                        <option value="other">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Pesan</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-paper-plane me-2"></i> Kirim Pesan
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="contact-info-box">
+                        <h4 class="mb-4 fw-bold">Informasi Kontak</h4>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Alamat Kantor</h6>
+                                <p class="mb-0">Jl. Jenderal Sudirman No. 123<br>Jakarta Selatan 12190<br>Indonesia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Telepon</h6>
+                                <p class="mb-0">+62 21 1234 5678<br>+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Email</h6>
+                                <p class="mb-0">info@technova.com<br>support@technova.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Jam Operasional</h6>
+                                <p class="mb-0">Senin - Jumat: 09.00 - 18.00<br>Sabtu: 09.00 - 14.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-rocket"></i> TechNova Solutions
+                    </h5>
+                    <p class="text-muted">
+                        Mitra teknologi terpercaya untuk transformasi digital bisnis Anda. 
+                        Kami berkomitmen memberikan solusi inovatif dan berkualitas tinggi.
+                    </p>
+                    <div class="social-links mt-4">
+                        <a href="https://facebook.com/technova" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/technova" target="_blank" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/technova" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/technova" target="_blank" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://youtube.com/technova" target="_blank" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://github.com/technova" target="_blank" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Layanan</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#features">Pengembangan App</a></li>
+                        <li class="mb-2"><a href="#features">Cloud Services</a></li>
+                        <li class="mb-2"><a href="#features">Cybersecurity</a></li>
+                        <li class="mb-2"><a href="#features">IT Consulting</a></li>
+                        <li class="mb-2"><a href="#features">Digital Marketing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Perusahaan</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#about">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="#">Tim Kami</a></li>
+                        <li class="mb-2"><a href="#">Karir</a></li>
+                        <li class="mb-2"><a href="#">Blog</a></li>
+                        <li class="mb-2"><a href="#">Portofolio</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Dukungan</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#contact">Kontak</a></li>
+                        <li class="mb-2"><a href="#">FAQ</a></li>
+                        <li class="mb-2"><a href="#">Dokumentasi</a></li>
+                        <li class="mb-2"><a href="#">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Newsletter</h6>
+                    <p class="text-muted small">Subscribe untuk update terbaru</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Email Anda">
+                        <button class="btn btn-primary" type="button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2024 TechNova Solutions. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-muted">
+                        Made with <i class="fas fa-heart text-danger"></i> in Jakarta, Indonesia
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIn
